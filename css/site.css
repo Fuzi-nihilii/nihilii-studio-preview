@@ -1557,3 +1557,36 @@ html[data-lang="zh"] .recognition-row {
   .studio-copy p,
   .founder-bio { padding-right: var(--m-text-inset); }
 }
+
+/* mobile8-1218 (Echo): v8 phone hero fixes, per Fuzi's iPhone screenshot. All inside max-width: 640px; desktop untouched.
+   1) orange i-dots enlarged from 0.145em to the i-stem thickness of Inter Tight 800 (0.1736em), centred on the stem.
+   2) rotated nihilii sized from the actually visible viewport height (--m-vvh, set by site.js from visualViewport)
+      so it stays clear of the fixed bottom nav in short in-app browser viewports.
+   3) the translucent strip WebKit paints just before the first letter (seen as a grey bar above n) is clipped away. */
+@media (max-width: 640px) {
+  .hero .idot-wrap {
+    width: 0.1736em;
+    height: 0.1736em;
+    margin-left: -0.0868em;
+    /* letter-spacing (-0.03em) shortens the inline-block i box, so 50% sits 0.015em left of the stem centre;
+       after the 90deg rotation that shows as an upward shift. Nudge right by 0.015em to recentre on the stem. */
+    margin-left: -0.0718em;
+  }
+  .hero {
+    height: 100vh;
+    height: var(--m-vvh, 100svh);
+  }
+  .hero-lockup {
+    top: calc((var(--header-h) + var(--m-vvh, 100svh) - var(--mnav-h)) / 2);
+  }
+  .hero .wordmark {
+    font-size: min(
+      calc((var(--m-vvh, 100svh) - var(--header-h) - var(--mnav-h) - 44px) / 2.30),
+      calc((100vw - 40px) / 0.80)
+    ) !important;
+    overflow: hidden;
+  }
+  .hero .wordmark .letter:first-child {
+    clip-path: inset(-0.5em -0.5em -0.5em 0.03em);
+  }
+}

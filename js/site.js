@@ -465,3 +465,23 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(req);
   req();
 })();
+
+/* mobile8-1218: expose the actually visible viewport height on phones (iOS in-app browsers shrink it with toolbars). */
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia('(max-width: 640px)');
+  function upd() {
+    if (!mq.matches) { root.style.removeProperty('--m-vvh'); return; }
+    var h = window.innerHeight;
+    var vv = window.visualViewport;
+    if (vv && vv.height && vv.scale === 1) h = Math.min(h, vv.height);
+    if (document.documentElement.clientHeight) h = Math.min(h, Math.max(document.documentElement.clientHeight, 0) || h);
+    root.style.setProperty('--m-vvh', Math.round(h) + 'px');
+  }
+  window.addEventListener('resize', upd);
+  window.addEventListener('orientationchange', upd);
+  window.addEventListener('load', upd);
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', upd); window.visualViewport.addEventListener('scroll', upd); }
+  if (mq.addEventListener) mq.addEventListener('change', upd); else mq.addListener(upd);
+  upd();
+})();
