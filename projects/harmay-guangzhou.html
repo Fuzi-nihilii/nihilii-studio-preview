@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("nihilii-lang");
+        if (l !== "zh" && l !== "en") l = "en";
+        document.documentElement.setAttribute("data-lang", l);
+        document.documentElement.lang = l === "zh" ? "zh-Hans" : "en";
+        var t = localStorage.getItem("nihilii-theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-lang", "en");
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARMAY Guangzhou OneLink Walk — nihilii studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Inter:ital,wght@0,400;0,500;0,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/carousel.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="../index.html#top" aria-label="nihilii studio, home">
+      <img src="../images/brand/nihilii-studio-logo.svg" width="254" height="136" alt="nihilii studio" />
+    </a>
+    <div class="header-end">
+      <div class="header-toggles">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" data-lang-set="zh" aria-pressed="false">CN</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Appearance / 外观">
+          <button type="button" data-theme-set="light" aria-pressed="true"><span class="lang-en">Light</span><span class="lang-zh">浅</span></button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" data-theme-set="dark" aria-pressed="false"><span class="lang-en">Dark</span><span class="lang-zh">深</span></button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../index.html#studio"><span class="lang-en">Studio</span><span class="lang-zh">关于我们</span></a>
+        <a href="../index.html#recognition"><span class="lang-en">Recognition</span><span class="lang-zh">奖项媒体</span></a>
+        <a href="../index.html#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系我们</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="project-page project-page--entry" data-slug="harmay-guangzhou">
+      <header class="project-intro">
+        <p class="project-meta"><span class="lang-en">Retail interior</span><span class="lang-zh">零售室内</span> <span class="sep">·</span> <span>2022</span></p>
+        <h1 class="project-title"><span class="lang-en">HARMAY Guangzhou OneLink Walk</span><span class="lang-zh">話梅广州万菱汇店</span></h1>
+        <div class="project-intro-rail" aria-hidden="true"></div>
+      </header>
+
+      <section class="project-statement" aria-label="Project statement">
+        <p class="project-statement-zh lang-zh" lang="zh-Hans">广州的历史始终与港口相连。设计没有复原一座码头，而是像剪辑电影一样，把船坞、货轮与海港的片段拼接进两层空间。人在其中穿行，镜头不断切换：从入口的金属与波纹，到海边般开阔的平台，再到楼上舷窗围合的船舱，记忆中的港口在零售空间里被重新组装。</p>
+        <p class="project-statement-en lang-en">Guangzhou&#x27;s history has always been bound to its port. Rather than recreating a harbour, the design works like film editing, splicing fragments of dry docks, cargo ships and the waterfront into a two-storey space. Moving through it, the scenes keep cutting: from the metal and ripples of the entrance, to an open, seaside-like platform, to a cabin enclosed by portholes upstairs, as the remembered port is reassembled within a retail space.</p>
+      </section>
+
+      <section class="project-opening" aria-label="Opening photograph">
+        <figure class="project-photo project-photo--opening">
+          <img src="../images/projects/harmay-guangzhou/plate-p1.jpg" alt="HARMAY Guangzhou OneLink Walk" />
+        </figure>
+      </section>
+
+      <section class="project-support project-support--pair" aria-label="Supporting photographs">
+        <figure class="project-photo">
+          <img src="../images/projects/harmay-guangzhou/plate-p2.jpg" alt="HARMAY Guangzhou OneLink Walk" />
+        </figure>
+      </section>
+
+      <nav class="project-pager" aria-label="Other projects">
+        <a class="prev" href="harmay-guangzhou-popup.html"><span class="dir"><span class="lang-en">Prev</span><span class="lang-zh">上一个</span></span><span class="lang-en">HARMAY Guangzhou OneLink Walk Pop-up</span><span class="lang-zh">話梅广州万菱汇快闪店</span></a>
+        <a class="next" href="harmay-ralph-lauren.html"><span class="dir"><span class="lang-en">Next</span><span class="lang-zh">下一个</span></span><span class="lang-en">Ralph Lauren Polo Blue</span><span class="lang-zh">Ralph Lauren 蓝马球</span></a>
+      </nav>
+    </article>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="icon-instagram" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+    <circle cx="12" cy="12.2" r="3.7"/>
+    <circle cx="17.15" cy="6.85" r="0.85" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-xiaohongshu" viewBox="0 0 24 24">
+    <path d="M4.5 4.4h11.2c1.4 0 2.5 1.1 2.5 2.5v12.35c0 .7-.55 1.25-1.25 1.25H5.75c-.7 0-1.25-.55-1.25-1.25V4.4z"/>
+    <path d="M7.6 4.4v16.1"/>
+    <path d="M10.35 9.2h5.4"/>
+    <path d="M10.35 12.45h3.8"/>
+  </symbol>
+  <symbol id="icon-wechat" viewBox="0 0 24 24">
+    <path d="M8.4 16.15c-2.85-.15-5.15-2.25-5.15-4.9 0-2.75 2.55-4.95 5.75-4.95 3.2 0 5.75 2.2 5.75 4.95 0 .85-.25 1.65-.7 2.35"/>
+    <circle cx="7.15" cy="10.85" r="0.7" fill="currentColor" stroke="none"/>
+    <circle cx="11.35" cy="10.85" r="0.7" fill="currentColor" stroke="none"/>
+    <path d="M15.35 19.1c2.55-.2 4.55-2.05 4.55-4.35 0-2.4-2.2-4.35-4.95-4.35-2.75 0-4.95 1.95-4.95 4.35 0 2.4 2.2 4.35 4.95 4.35.55 0 1.1-.08 1.6-.22l2.55.95-.75-2.15"/>
+    <circle cx="13.85" cy="14.55" r="0.6" fill="currentColor" stroke="none"/>
+    <circle cx="17.35" cy="14.55" r="0.6" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-pinterest" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M10.85 17.85V8.15h2.35c2.15 0 3.45 1.35 3.45 3.2 0 1.85-1.3 3.2-3.45 3.2h-2.35"/>
+  </symbol>
+  <symbol id="icon-email" viewBox="0 0 24 24">
+    <rect x="3.5" y="5.5" width="17" height="13" rx="1.75"/>
+    <path d="M4.25 7.1 12 12.35 19.75 7.1"/>
+  </symbol>
+</svg>
+  <footer class="contact" id="contact">
+    <a class="contact-email" href="mailto:info.nihilii@gmail.com">info.nihilii@gmail.com</a>
+    <div class="channels" aria-label="Channels">
+      <a class="channel-link" href="https://www.instagram.com/nihiliistudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
+      </a>
+      <a class="channel-link" href="https://www.xiaohongshu.com/user/profile/5dd9392e00000000010049dc" target="_blank" rel="noopener noreferrer" aria-label="小红书">
+        <svg class="icon" aria-hidden="true"><use href="#icon-xiaohongshu"></use></svg>
+      </a>
+      <div class="channel">
+        <button type="button" class="channel-btn" data-wechat-toggle aria-expanded="false" aria-controls="wechat-id" aria-label="微信公众号">
+          <svg class="icon" aria-hidden="true"><use href="#icon-wechat"></use></svg>
+        </button>
+        <div class="wechat-pop" id="wechat-id" hidden>
+          <span class="wechat-name">nihilii studio</span>
+          <span class="wechat-id"><span class="lang-en">WeChat ID: nihilii</span><span class="lang-zh">微信号 nihilii</span></span>
+        </div>
+      </div>
+      <a class="channel-link" href="https://www.pinterest.com/infonihilii/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+        <svg class="icon" aria-hidden="true"><use href="#icon-pinterest"></use></svg>
+      </a>
+      <a class="channel-link" href="mailto:info.nihilii@gmail.com" aria-label="Email">
+        <svg class="icon" aria-hidden="true"><use href="#icon-email"></use></svg>
+      </a>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 nihilii studio</span>
+      <span>placemaking · interior design · installations · art curation</span>
+    </div>
+  </footer>
+  </main>
+
+  <script src="../js/site.js"></script>
+  <script src="../js/contact-icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <title>微信</title>
+  <path d="M8.4 16.15c-2.85-.15-5.15-2.25-5.15-4.9 0-2.75 2.55-4.95 5.75-4.95 3.2 0 5.75 2.2 5.75 4.95 0 .85-.25 1.65-.7 2.35"/>
+  <circle cx="7.15" cy="10.85" r="0.7" fill="currentColor" stroke="none"/>
+  <circle cx="11.35" cy="10.85" r="0.7" fill="currentColor" stroke="none"/>
+  <path d="M15.35 19.1c2.55-.2 4.55-2.05 4.55-4.35 0-2.4-2.2-4.35-4.95-4.35-2.75 0-4.95 1.95-4.95 4.35 0 2.4 2.2 4.35 4.95 4.35.55 0 1.1-.08 1.6-.22l2.55.95-.75-2.15"/>
+  <circle cx="13.85" cy="14.55" r="0.6" fill="currentColor" stroke="none"/>
+  <circle cx="17.35" cy="14.55" r="0.6" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("nihilii-lang");
+        if (l !== "zh" && l !== "en") l = "en";
+        document.documentElement.setAttribute("data-lang", l);
+        document.documentElement.lang = l === "zh" ? "zh-Hans" : "en";
+        var t = localStorage.getItem("nihilii-theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-lang", "en");
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nihilii studio — placemaking, interior design, installations and art curation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Inter:ital,wght@0,400;0,500;0,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/mock-taxonomy.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html#top" aria-label="nihilii studio, home">
+      <img src="images/brand/nihilii-studio-logo.svg" width="254" height="136" alt="nihilii studio" />
+    </a>
+    <div class="header-end">
+      <div class="header-toggles">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" data-lang-set="zh" aria-pressed="false">CN</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Appearance / 外观">
+          <button type="button" data-theme-set="light" aria-pressed="true"><span class="lang-en">Light</span><span class="lang-zh">浅</span></button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" data-theme-set="dark" aria-pressed="false"><span class="lang-en">Dark</span><span class="lang-zh">深</span></button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="index.html#studio"><span class="lang-en">Studio</span><span class="lang-zh">关于我们</span></a>
+        <a href="index.html#recognition"><span class="lang-en">Recognition</span><span class="lang-zh">奖项媒体</span></a>
+        <a href="index.html#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系我们</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-lockup">
+      <p class="manifesto">placemaking · interior design · installations · art curation</p>
+
+      <div class="wordmark-wrap">
+        <h1 class="wordmark" aria-label="nihilii">
+          <span class="letter">n</span><span class="letter letter-i">ı<span class="idot-wrap"><span class="idot"></span></span></span><span class="letter">h</span><span class="letter letter-i">ı<span class="idot-wrap"><span class="idot"></span></span></span><span class="letter">l</span><span class="letter letter-i">ı<span class="idot-wrap"><span class="idot"></span></span></span><span class="letter letter-i">ı<span class="idot-wrap"><span class="idot"></span></span></span>
+        </h1>
+      </div>
+      </div>
+    </section>
+
+    <section class="tx-section" id="projects" aria-labelledby="tx-title">
+      <div class="tx-head">
+        <h2 class="tx-title" id="tx-title"><span class="lang-en">SELECTED PROJECTS</span><span class="lang-zh">精选项目</span></h2>
+      </div>
+
+      <div class="tx-catalog" id="tx-catalog"></div>
+      <p class="tx-empty" id="tx-empty" hidden><span class="lang-en">No entries yet.</span><span class="lang-zh">暂无条目。</span></p>
+      <p class="tx-note" id="tx-note" hidden></p>
+    </section>
+
+    <section class="studio" id="studio">
+      <h2 class="studio-title"><span class="lang-en">The Studio</span><span class="lang-zh">关于我们</span></h2>
+
+      <div class="studio-copy reveal">
+        <p class="lang-en">nihilii studio is composed of designers and artists. Focused on spatial transformation, the studio aims to blur the boundaries between installation, art, and design. Through various media, materials, and scales, it seeks to reshape the appearance of spaces, integrating art into them and exploring more possibilities for expression.</p>
+        <p class="lang-zh" lang="zh-Hans">無億设计工作室，内部成员由设计师与艺术家组成。专注于空间改造，致力于模糊装置、艺术与设计专业的边界。希望通过不同的媒介、材料和尺度来改造空间样貌。并将艺术引入空间当中，为其找到更多表现可能。</p>
+      </div>
+
+      <div class="founders" id="founders">
+        <p class="founders-label"><span class="lang-en">Founders</span><span class="lang-zh">创始人</span></p>
+        <div class="founders-grid">
+          <article class="founder reveal">
+            <h3 class="founder-name"><span class="fname-lat">Fuzi He</span><span class="fname-zh" lang="zh-Hans">何福孜</span></h3>
+            <p class="founder-role"><span class="frole-lat">Founding Partner</span><span class="frole-zh" lang="zh-Hans">创始合伙人</span></p>
+            <p class="founder-bio lang-en">Graduated with a Master's degree in Architecture and Interior Design from Monash University. She has worked at several renowned architectural design firms, participating in multiple large-scale public building projects as well as various commercial retail interior projects. Years of practical experience in design and construction have led Fuzi He to approach design not just as interior design, but as a process that seeks the integration of diverse disciplines.</p>
+            <p class="founder-bio lang-zh" lang="zh-Hans">毕业于莫纳什大学建筑室内设计专业，并获得硕士学位。曾就职于多家知名建筑设计事务所，并参与多个大型公共建筑项目以及各类商业零售类室内项目。多年设计与建造的实践经验促使何福孜在设计不拘泥于单纯的室内设计，设计方法上寻求多元专业的融合。</p>
+          </article>
+          <article class="founder reveal">
+            <h3 class="founder-name"><span class="fname-lat">Yang Yang</span><span class="fname-zh" lang="zh-Hans">杨扬</span></h3>
+            <p class="founder-role"><span class="frole-lat">Founding Partner</span><span class="frole-zh" lang="zh-Hans">创始合伙人</span></p>
+            <p class="founder-bio lang-en">Graduated with a Master's in Public Art from RMIT University. Before joining the studio, he worked as an independent artist, creating installations for community art projects and contributing to film production. His diverse artistic background has shaped his unique approach to commercial projects, allowing him to blend artistic expression with functional design, while maintaining a balance between art and business.</p>
+            <p class="founder-bio lang-zh" lang="zh-Hans">毕业于皇家墨尔本理工大学公共艺术专业，并获得硕士学位。在加入工作室之前以独立艺术家的身份进行艺术创作，留澳期间曾为社区公共艺术项目进行艺术装置的创作，也曾参与过多部电影的制片与创作工作。多方向的艺术实践赋予了日后商业项目上更多的艺术语言的处理，从中也平衡了商业与艺术之间的关系。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="recognition reveal" id="recognition">
+      <h2 class="recognition-title"><span class="lang-en">Recognition</span><span class="lang-zh">奖项媒体</span></h2>
+
+      <div class="recognition-group">
+        <h3 class="recognition-label"><span class="lang-en">Awards</span><span class="lang-zh">奖项</span></h3>
+        <div class="recognition-head">
+          <span><span class="lang-en">Year</span><span class="lang-zh">年份</span></span>
+          <span><span class="lang-en">Award</span><span class="lang-zh">奖项</span></span>
+          <span><span class="lang-en">Project</span><span class="lang-zh">项目</span></span>
+        </div>
+        <ul class="recognition-list" id="recognition-list">
+          <li class="recognition-row">
+            <span class="year">2025</span>
+            <span><span class="lang-en">Architizer A+Awards, Special Mention — Commercial, Pop-Ups and Temporary</span><span class="lang-zh">Architizer A+Awards Special Mention — Commercial, Pop-Ups and Temporary</span></span>
+            <span><span class="lang-en">TX Black Market</span><span class="lang-zh">TX淮海簋市</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2024</span>
+            <span><span class="lang-en">ArchDaily Building of the Year, Nominee</span><span class="lang-zh">入围 ArchDaily Building of the Year</span></span>
+            <span><span class="lang-en">HARMAY Guangzhou OneLink Walk</span><span class="lang-zh">話梅广州万菱汇店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2023</span>
+            <span><span class="lang-en">ArchDaily Building of the Year, Nominee</span><span class="lang-zh">入围 ArchDaily Building of the Year</span></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2022/2023</span>
+            <span><span class="lang-en">ELLE DECORATION China Interior Design Award, Commercial Complex</span><span class="lang-zh">ELLE DECORATION 家居廊中国室内设计大奖，商业综合</span></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2022</span>
+            <span><span class="lang-en">Red Cotton Design Award, Interior Design Supreme Award</span><span class="lang-zh">红棉设计奖室内设计至尊奖</span></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="recognition-group">
+        <h3 class="recognition-label"><span class="lang-en">Publications</span><span class="lang-zh">发表</span></h3>
+        <div class="recognition-head">
+          <span><span class="lang-en">Year</span><span class="lang-zh">年份</span></span>
+          <span><span class="lang-en">Publication</span><span class="lang-zh">发表</span></span>
+          <span><span class="lang-en">Project</span><span class="lang-zh">项目</span></span>
+        </div>
+        <ul class="recognition-list">
+          <li class="recognition-row">
+            <span class="year">2025</span>
+            <span><a class="pub-link lang-en" href="https://www.gooood.cn/en/39-3440-unheimlicher-korper-uncanny-body-furniture-design-group-exhibition-shanghai.htm" target="_blank" rel="noopener noreferrer">gooood — 39 : 3440 unheimlicher Körper “uncanny body”, Group Exhibition<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://www.gooood.cn/39-3440-unheimlicher-korper-uncanny-body-furniture-design-group-exhibition-shanghai.htm" target="_blank" rel="noopener noreferrer">谷德设计网 — 39 : 3440 unheimlicher Körper “异样的身体”家居设计群展<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">39 : 3440 unheimlicher Körper</span><span class="lang-zh">39 : 3440 unheimlicher Körper “异样的身体”</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2023</span>
+            <span><span class="lang-en">ELLE DECORATION — China Interior Design Annual 2023</span><span class="lang-zh">ELLE DECORATION 家居廊 — 2023 中国室内设计年鉴（增刊）</span></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2023</span>
+            <span><a class="pub-link lang-en" href="https://blog.naver.com/interiorskorea/223280113445" target="_blank" rel="noopener noreferrer">Monthly INTERIORS (Korea) — HARMAY Xi’an Xiaozhai Retail, Nov 2022 Issue<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://blog.naver.com/interiorskorea/223280113445" target="_blank" rel="noopener noreferrer">韩国 INTERIORS 月刊 — 〈월간인테리어〉 창고와 소매 문화의 통합，허메이 시안샤오자이점<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2023</span>
+            <span><a class="pub-link lang-en" href="https://www.archdaily.com/1003561/harmay-guangzhou-nihilii-studio" target="_blank" rel="noopener noreferrer">ArchDaily — HARMAY Guangzhou / NIHILII STUDIO<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://www.archdaily.com/zh/1003564/harmayhua-mei-yan-zhou-mo-ling-hui-dian-shang-hai-wu-yi-yi-zhu-she-ji-gong-zuo-shi" target="_blank" rel="noopener noreferrer">ArchDaily 建日筑闻 — HARMAY話梅广州万菱汇店 / 上海无亿艺术设计工作室<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">HARMAY Guangzhou OneLink Walk</span><span class="lang-zh">話梅广州万菱汇店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2023</span>
+            <span><a class="pub-link lang-en" href="https://www.gooood.cn/en/harmay-guangzhou-by-nihilii-studio.htm" target="_blank" rel="noopener noreferrer">gooood — HARMAY Guangzhou by nihilii studio<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://www.gooood.cn/harmay-guangzhou-by-nihilii-studio.htm" target="_blank" rel="noopener noreferrer">谷德设计网 — HARMAY話梅广州万菱汇店，广州 / 上海无亿艺术设计<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">HARMAY Guangzhou OneLink Walk</span><span class="lang-zh">話梅广州万菱汇店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2022</span>
+            <span><span class="lang-en">Interior Architecture of China (IAC) — Dec 2022, Issue 251</span><span class="lang-zh">中国建筑装饰装修 IAC — 2022年12月（上半月）总第251期</span></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2022</span>
+            <span><a class="pub-link lang-en" href="https://www.archdaily.com/989191/harmay-at-xian-nihilii-studio" target="_blank" rel="noopener noreferrer">ArchDaily — HARMAY at Xi’an / NIHILII STUDIO<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://www.archdaily.com/zh/989195/harmayxi-an-xiao-zhai-dian-nihilii-studio" target="_blank" rel="noopener noreferrer">ArchDaily 建日筑闻 — HARMAY西安小寨店 / NIHILII STUDIO<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2022</span>
+            <span><a class="pub-link lang-en" href="https://www.gooood.cn/en/harmay-xi-an-xiaozhai-retail-china-by-nihilii-studio.htm" target="_blank" rel="noopener noreferrer">gooood — HARMAY Xi’an Xiaozhai Retail, China by nihilii studio<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://www.gooood.cn/harmay-xi-an-xiaozhai-retail-china-by-nihilii-studio.htm" target="_blank" rel="noopener noreferrer">谷德设计网 — HARMAY西安小寨店 / 上海无亿艺术设计工作室<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+          <li class="recognition-row">
+            <span class="year">2022</span>
+            <span><a class="pub-link lang-en" href="https://www.designverse.com.cn/en/article/space/444826" target="_blank" rel="noopener noreferrer">Designverse — HARMAY Xi’an Xiaozhai / nihilii studio<span class="pub-arrow" aria-hidden="true">↗</span></a><a class="pub-link lang-zh" href="https://www.designverse.com.cn/article/space/444826" target="_blank" rel="noopener noreferrer">设计宇宙 — 話梅西安小寨店丨上海无亿艺术设计工作室<span class="pub-arrow" aria-hidden="true">↗</span></a></span>
+            <span><span class="lang-en">HARMAY Xi’an Xiaozhai</span><span class="lang-zh">話梅西安小寨店</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="icon-instagram" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+    <circle cx="12" cy="12.2" r="3.7"/>
+    <circle cx="17.15" cy="6.85" r="0.85" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-xiaohongshu" viewBox="0 0 24 24">
+    <path d="M4.5 4.4h11.2c1.4 0 2.5 1.1 2.5 2.5v12.35c0 .7-.55 1.25-1.25 1.25H5.75c-.7 0-1.25-.55-1.25-1.25V4.4z"/>
+    <path d="M7.6 4.4v16.1"/>
+    <path d="M10.35 9.2h5.4"/>
+    <path d="M10.35 12.45h3.8"/>
+  </symbol>
+  <symbol id="icon-wechat" viewBox="0 0 24 24">
+    <path d="M8.4 16.15c-2.85-.15-5.15-2.25-5.15-4.9 0-2.75 2.55-4.95 5.75-4.95 3.2 0 5.75 2.2 5.75 4.95 0 .85-.25 1.65-.7 2.35"/>
+    <circle cx="7.15" cy="10.85" r="0.7" fill="currentColor" stroke="none"/>
+    <circle cx="11.35" cy="10.85" r="0.7" fill="currentColor" stroke="none"/>
+    <path d="M15.35 19.1c2.55-.2 4.55-2.05 4.55-4.35 0-2.4-2.2-4.35-4.95-4.35-2.75 0-4.95 1.95-4.95 4.35 0 2.4 2.2 4.35 4.95 4.35.55 0 1.1-.08 1.6-.22l2.55.95-.75-2.15"/>
+    <circle cx="13.85" cy="14.55" r="0.6" fill="currentColor" stroke="none"/>
+    <circle cx="17.35" cy="14.55" r="0.6" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-pinterest" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M10.85 17.85V8.15h2.35c2.15 0 3.45 1.35 3.45 3.2 0 1.85-1.3 3.2-3.45 3.2h-2.35"/>
+  </symbol>
+  <symbol id="icon-email" viewBox="0 0 24 24">
+    <rect x="3.5" y="5.5" width="17" height="13" rx="1.75"/>
+    <path d="M4.25 7.1 12 12.35 19.75 7.1"/>
+  </symbol>
+</svg>
+  <footer class="contact" id="contact">
+    <a class="contact-email" href="mailto:info.nihilii@gmail.com">info.nihilii@gmail.com</a>
+    <div class="channels" aria-label="Channels">
+      <a class="channel-link" href="https://www.instagram.com/nihiliistudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
+      </a>
+      <a class="channel-link" href="https://www.xiaohongshu.com/user/profile/5dd9392e00000000010049dc" target="_blank" rel="noopener noreferrer" aria-label="小红书">
+        <svg class="icon" aria-hidden="true"><use href="#icon-xiaohongshu"></use></svg>
+      </a>
+      <div class="channel">
+        <button type="button" class="channel-btn" data-wechat-toggle aria-expanded="false" aria-controls="wechat-id" aria-label="微信公众号">
+          <svg class="icon" aria-hidden="true"><use href="#icon-wechat"></use></svg>
+        </button>
+        <div class="wechat-pop" id="wechat-id" hidden>
+          <span class="wechat-name">nihilii studio</span>
+          <span class="wechat-id"><span class="lang-en">WeChat ID: nihilii</span><span class="lang-zh">微信号 nihilii</span></span>
+        </div>
+      </div>
+      <a class="channel-link" href="https://www.pinterest.com/infonihilii/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+        <svg class="icon" aria-hidden="true"><use href="#icon-pinterest"></use></svg>
+      </a>
+      <a class="channel-link" href="mailto:info.nihilii@gmail.com" aria-label="Email">
+        <svg class="icon" aria-hidden="true"><use href="#icon-email"></use></svg>
+      </a>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 nihilii studio</span>
+      <span>placemaking · interior design · installations · art curation</span>
+    </div>
+  </footer>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script src="js/contact-icons.js"></script>
+  <script src="js/mock-taxonomy.js?v=1218remove2"></script>
+</body>
+</html>

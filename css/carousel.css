@@ -1,0 +1,273 @@
+/* Parallax carousel + lite project pages — prototype only */
+
+.projects--carousel {
+  padding-top: calc(var(--header-h) + 8px);
+}
+
+.projects-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(18px, 3vh, 28px);
+}
+
+.projects--carousel .projects-title {
+  margin: 0;
+}
+
+.projects-hint {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.parallax-carousel {
+  position: relative;
+  outline: none;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 0 var(--pad);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.parallax-carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.parallax-carousel:focus-visible {
+  outline: none;
+}
+
+.pc-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.pc-track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 22px);
+  will-change: transform;
+  padding: 8px 0 8px;
+}
+
+.pc-plane {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(28vw, 320px);
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .pc-plane { width: min(62vw, 280px); }
+}
+
+.pc-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bone);
+  border-radius: 0;
+}
+
+.pc-frame img {
+  position: absolute;
+  inset: 0;
+  width: 118%;
+  height: 100%;
+  left: -9%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.pc-caption {
+  position: relative;
+  margin-top: 12px;
+  padding: 0 1px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+  min-height: 2.6em;
+}
+
+.pc-plane.is-active .pc-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pc-name {
+  display: block;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 500;
+  font-size: clamp(15px, 1.35vw, 20px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.pc-type {
+  display: block;
+  margin-top: 4px;
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.pc-plane:focus-visible .pc-frame {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pc-plane.is-active .pc-frame {
+  outline: 1px solid transparent;
+}
+
+/* Extra bottom room so captions don't collide with Index */
+.projects--carousel .project-index {
+  margin-top: clamp(48px, 8vh, 96px);
+}
+
+/* ——— Project entry pages (prototype) ——— */
+.project-page--entry {
+  padding: calc(var(--header-h) + 28px) var(--pad) clamp(48px, 8vh, 96px);
+  max-width: 1180px;
+}
+
+.project-page--entry .project-intro {
+  margin-bottom: clamp(22px, 4vh, 36px);
+  max-width: 42rem;
+}
+
+.project-page--entry .project-title {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 5.4vw, 72px);
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  margin: 8px 0 0;
+}
+
+.project-subname {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+/* Reserved for a later short intro — invisible when empty */
+.project-intro-rail {
+  display: none;
+}
+
+.project-opening {
+  margin: 0;
+}
+
+.project-photo {
+  margin: 0;
+  background: var(--bone);
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.project-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-photo--opening img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-support {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.project-support--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.project-support--pair .project-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.project-support--single {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr);
+  justify-content: start;
+}
+
+.project-support--single .project-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.project-page--entry .project-pager {
+  margin-top: clamp(40px, 7vh, 72px);
+}
+
+@media (max-width: 720px) {
+  .project-support--pair {
+    grid-template-columns: 1fr;
+  }
+  .project-support--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 720px) {
+  .projects-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .projects-hint { white-space: normal; }
+}
+
+/* zh-type-1218 (Fuzi): Chinese detail-page project title one step smaller. */
+html[data-lang="zh"] .project-page--entry .project-title {
+  font-size: clamp(32px, 4.8vw, 64px);
+}
+
+
+/* mobile2-1218 (Echo): lighter phone type scale on project detail pages. Desktop untouched. */
+@media (max-width: 640px) {
+  .project-page--entry .project-title { font-size: 27px; line-height: 1.02; }
+  html[data-lang="zh"] .project-page--entry .project-title { font-size: 25px; line-height: 1.15; }
+  .project-subname { font-size: 12px; }
+  .project-page--entry .project-pager a { font-size: 13px; }
+  .project-pager .dir { font-size: 10px; }
+}
+
+
+/* mobile3-1218 (Echo): Chinese detail-page type 2-3 steps smaller on phones. Desktop untouched. */
+@media (max-width: 640px) {
+  html[data-lang="zh"] .project-page--entry .project-title { font-size: 19px; line-height: 1.2; }
+  html[data-lang="zh"] .project-subname { font-size: 11px; }
+  html[data-lang="zh"] .project-page--entry .project-pager a { font-size: 12px; }
+  html[data-lang="zh"] .project-pager .dir { font-size: 9.5px; }
+}

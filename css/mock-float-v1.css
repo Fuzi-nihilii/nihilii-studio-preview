@@ -1,0 +1,241 @@
+/* Study only: floating project field under a typographic category row. */
+.fl-main { padding: calc(var(--header-h) + 8px) var(--pad) 96px; }
+.fl-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin: 0 0 clamp(18px, 2.8vh, 28px);
+}
+.fl-title {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 4.8vw, 68px);
+  letter-spacing: -0.055em; line-height: 0.9; margin: 0;
+}
+.fl-sub {
+  margin: 0;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; letter-spacing: 0.1em; color: var(--muted);
+}
+
+/* ——— top bar: mode + category row ——— */
+.fl-bar {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 10px 28px;
+  margin: 0 0 clamp(28px, 4vh, 48px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.fl-mode {
+  display: flex; align-items: baseline; gap: 8px;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 12px; letter-spacing: 0.1em; flex: 0 0 auto;
+}
+.fl-mode-btn {
+  padding: 0; background: none; border: 0; color: var(--muted);
+  font: inherit; letter-spacing: inherit; cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+.fl-mode-btn[aria-pressed="true"] { color: var(--ink); }
+.fl-mode-btn:hover { color: var(--ink); }
+.fl-mode-sep { color: var(--muted); }
+
+.fl-cats {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 0; flex: 1 1 auto; min-width: 0;
+}
+.fl-cat {
+  position: relative;
+  padding: 0 0 0 12px; margin: 0 14px 0 0;
+  background: none; border: 0; cursor: pointer; text-align: left;
+  color: var(--muted); transition: color 0.35s var(--ease);
+}
+.fl-cat::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 6px; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.45s var(--ease);
+}
+.fl-cat[aria-pressed="true"] { color: var(--ink); cursor: default; }
+.fl-cat[aria-pressed="true"]::before { transform: scaleX(1); }
+.fl-cat:hover { color: var(--ink); }
+.fl-cat-en {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
+}
+.fl-cat-zh {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 11px; letter-spacing: 0.08em; color: inherit; opacity: 0.72;
+  margin-left: 0.45em;
+}
+html[data-lang="zh"] .fl-cat-en { display: none; }
+html[data-lang="zh"] .fl-cat-zh { margin-left: 0; opacity: 1; font-size: 13px; letter-spacing: 0.1em; }
+html[data-lang="en"] .fl-cat-zh { /* keep small CN beside EN */ }
+.fl-cat-dot { color: var(--muted); margin: 0 4px 0 0; font-size: 12px; }
+.fl-mode-btn:focus-visible,
+.fl-cat:focus-visible,
+.fl-card:focus-visible {
+  outline: 1px solid var(--accent); outline-offset: 3px;
+}
+
+/* ——— floating field ——— */
+.fl-field {
+  position: relative;
+  width: 100%;
+  min-height: 72vh;
+  /* height set per category via --field-h (px) from JS after measure, fallback: */
+  height: var(--field-h, 1100px);
+  overflow: visible;
+}
+.fl-field.is-empty-mode { display: none; }
+.fl-empty {
+  margin: 48px 0 0;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; letter-spacing: 0.08em; color: var(--muted);
+}
+.fl-empty[hidden] { display: none; }
+
+/* each “bowl / plate” */
+.fl-card {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--w);
+  z-index: 1;
+  /* enter / leave driven by JS classes on the field */
+  opacity: 0;
+  transform: translate3d(var(--dx, 0px), calc(var(--dy, 0px) + 18px), 0) scale(0.985);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
+  will-change: transform, opacity;
+}
+.fl-field.is-in .fl-card {
+  opacity: 1;
+  transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0);
+}
+.fl-field.is-leaving .fl-card {
+  opacity: 0;
+  transform: translate3d(var(--dx, 0px), calc(var(--dy, 0px) - 14px), 0) scale(0.99);
+  transition-delay: calc(var(--i, 0) * 40ms);
+  pointer-events: none;
+}
+
+.fl-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  /* float drift — all directions, independent phase via animation-name/delay */
+  animation: fl-drift-a var(--drift-dur, 7.5s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+.fl-card:nth-child(3n+2) .fl-card-inner { animation-name: fl-drift-b; }
+.fl-card:nth-child(3n+3) .fl-card-inner { animation-name: fl-drift-c; }
+
+@keyframes fl-drift-a {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(7px, -5px); }
+  45%  { transform: translate(-5px, 8px); }
+  70%  { transform: translate(-8px, -3px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes fl-drift-b {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-6px, 6px); }
+  50%  { transform: translate(8px, 3px); }
+  75%  { transform: translate(4px, -7px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes fl-drift-c {
+  0%   { transform: translate(0, 0); }
+  30%  { transform: translate(5px, 7px); }
+  55%  { transform: translate(-7px, -4px); }
+  80%  { transform: translate(3px, -6px); }
+  100% { transform: translate(0, 0); }
+}
+
+.fl-card img {
+  display: block;
+  width: 100%;
+  height: auto;          /* keep original aspect ratio — no crop */
+  max-width: none;
+  background: var(--bone);
+  transition: opacity 0.45s var(--ease), filter 0.45s var(--ease);
+  pointer-events: none;
+}
+
+/* hover / focus: image washes away, info rises in ink */
+.fl-info {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(14px, 2.2vw, 28px);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s var(--ease), transform 0.45s var(--ease);
+  pointer-events: none;
+}
+.fl-info-name {
+  margin: 0 0 8px;
+  font-family: "Inter Tight", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 500; letter-spacing: -0.02em; line-height: 1.25;
+}
+.fl-info-name-cn {
+  display: block; margin-top: 3px;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 12px; letter-spacing: 0.08em; color: var(--muted); font-weight: 400;
+}
+.fl-info-meta {
+  margin: 0;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 11px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.45;
+}
+.fl-info-go {
+  margin: 14px 0 0;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 12px; letter-spacing: 0.02em; color: var(--ink);
+}
+
+.fl-card.is-hover img,
+.fl-card:focus-visible img {
+  opacity: 0.18;
+}
+.fl-card.is-hover .fl-info,
+.fl-card:focus-visible .fl-info {
+  opacity: 1; transform: none;
+}
+.fl-card.is-hover,
+.fl-card:focus-visible { z-index: 5; }
+
+/* linked cards are anchors */
+a.fl-card { color: inherit; text-decoration: none; }
+a.fl-card .fl-info-go { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+@media (max-width: 760px) {
+  .fl-bar { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .fl-cats { width: 100%; }
+  .fl-cat { margin-right: 10px; }
+  .fl-cat-dot { display: none; }
+  .fl-field {
+    height: auto !important;
+    display: flex; flex-direction: column; gap: 28px;
+    padding: 8px 0 24px;
+  }
+  .fl-card {
+    position: relative !important;
+    left: auto !important; top: auto !important;
+    width: min(88%, var(--w-mobile, 78%)) !important;
+    margin-left: var(--mx, 0%);
+  }
+  .fl-card:nth-child(even) { align-self: flex-end; --mx: 0; }
+  .fl-card:nth-child(odd) { align-self: flex-start; }
+  .fl-card-inner { animation: none; } /* keep enter fade; drop continuous drift on small screens for battery, still honour reduced-motion below */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-card-inner { animation: none !important; }
+  .fl-card {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+  .fl-card img, .fl-info { transition-duration: 0.01s !important; }
+}

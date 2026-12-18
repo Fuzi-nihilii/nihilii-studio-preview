@@ -1,0 +1,612 @@
+/* Taxonomy plates — unify frames 2026-12-17.
+   Locked: #F2F1EE / #111111 / #FF4A1C / #6A6966.
+   Frames: lead 2.15/1 · pair 5/4 · study 4/3. Images contain; paper letterbox. */
+
+.tx-main { padding: calc(var(--header-h) + 8px) var(--pad) 96px; }
+.tx-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin: 0 0 clamp(18px, 2.8vh, 28px);
+}
+.tx-title {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 4.8vw, 68px);
+  letter-spacing: -0.055em; line-height: 0.9; margin: 0;
+}
+.tx-sub {
+  margin: 0;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; letter-spacing: 0.1em; color: var(--muted);
+}
+
+.tx-bar {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 10px 28px;
+  margin: 0 0 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.tx-mode {
+  display: flex; align-items: baseline; gap: 8px;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 12px; letter-spacing: 0.1em; flex: 0 0 auto;
+}
+.tx-mode-btn {
+  padding: 0; background: none; border: 0; color: var(--muted);
+  font: inherit; letter-spacing: inherit; cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+.tx-mode-btn[aria-pressed="true"] { color: var(--ink); }
+.tx-mode-btn:hover { color: var(--ink); }
+.tx-mode-sep { color: var(--muted); }
+.tx-mode-btn[data-mode="programming"],
+.tx-mode-sep { display: none !important; }
+
+.tx-cats {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 0; flex: 1 1 auto; min-width: 0;
+}
+.tx-cat {
+  position: relative;
+  padding: 0 0 0 12px; margin: 0 14px 0 0;
+  background: none; border: 0; cursor: pointer; text-align: left;
+  color: var(--muted); transition: color 0.35s var(--ease);
+}
+.tx-cat::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 6px; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.45s var(--ease);
+}
+.tx-cat[aria-pressed="true"] { color: var(--ink); cursor: default; }
+.tx-cat[aria-pressed="true"]::before { transform: scaleX(1); }
+.tx-cat:hover { color: var(--ink); }
+.tx-cat-en {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
+}
+.tx-cat-zh {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 11px; letter-spacing: 0.08em; color: inherit;
+  margin-left: 0.35em;
+}
+.tx-cat-dot { color: var(--muted); margin: 0 10px 0 0; font-size: 11px; }
+
+.tx-browse {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px;
+  margin: 0 0 22px;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
+}
+.tx-browse-label { margin-right: 4px; }
+.tx-facet-btn {
+  padding: 0; background: none; border: 0; color: var(--muted);
+  font: inherit; letter-spacing: inherit; cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+.tx-facet-btn[aria-pressed="true"] { color: var(--ink); }
+.tx-facet-btn:hover { color: var(--ink); }
+.tx-tags {
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+  margin: -10px 0 22px;
+}
+.tx-tag {
+  padding: 0; background: none; border: 0; cursor: pointer;
+  font-family: "Inter Tight", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 12px; letter-spacing: 0.02em; color: var(--muted);
+}
+.tx-tag[aria-pressed="true"] { color: var(--ink); }
+.tx-tag:hover { color: var(--ink); }
+
+/* Catalog: continuous lead + pair sequence */
+.tx-catalog {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(16px, 1.6vw, 28px);
+  row-gap: clamp(28px, 4.2vh, 48px);
+  align-items: stretch;
+  width: 100%;
+}
+.tx-catalog.is-empty-mode { display: none; }
+
+.tx-group { display: contents; }
+.tx-group-label { display: none; } /* no category group labels this pass */
+
+.tx-block {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tx-block.is-lead { grid-column: 1 / -1; }
+.tx-block.is-pair { grid-column: span 1; }
+.tx-block.is-study { grid-column: span 1; }
+
+.tx-plate {
+  background: var(--tx-rule, #111111);
+  padding: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+  height: 100%;
+  flex: 1 1 auto;
+}
+a.tx-plate { cursor: pointer; }
+a.tx-plate:hover .tx-block-name { color: var(--accent); }
+
+.tx-block-head {
+  background: var(--bg, #F2F1EE);
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex: 0 0 auto;
+}
+.tx-block-name {
+  margin: 0;
+  font-family: "Inter Tight", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25;
+  color: inherit; text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.tx-block.is-pair .tx-block-name,
+.tx-block.is-study .tx-block-name { font-size: 14px; }
+.tx-block-name-cn {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 12px; letter-spacing: 0.08em; color: var(--muted); font-weight: 400;
+  margin-left: 0.55em;
+}
+.tx-block-meta {
+  margin: 0;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 11px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.35;
+}
+.tx-block-badge {
+  display: inline-block;
+  margin-left: 0.55em;
+  font-family: "Inter Tight", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Bilingual blurb — fixed height so paired plates stay equal */
+.tx-block-desc {
+  background: var(--bg, #F2F1EE);
+  padding: 0 16px 12px;
+  display: grid;
+  gap: 4px;
+  flex: 0 0 auto;
+  min-height: 3.6em;
+}
+.tx-desc-zh,
+.tx-desc-en {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--muted, #6A6966);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.tx-desc-zh {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.06em;
+}
+.tx-desc-en {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.tx-desc-pending {
+  color: var(--accent, #FF4A1C);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  margin-left: 0.4em;
+}
+
+.tx-block.is-pair .tx-block-desc,
+.tx-block.is-study .tx-block-desc {
+  padding: 0 14px 11px;
+  min-height: 3.4em;
+}
+.tx-block.is-study .tx-desc-en { display: none; }
+
+/* Unified mosaic frames */
+.tx-mosaic {
+  display: grid;
+  gap: 1px;
+  background: var(--tx-rule, #111111);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+/* Lead — full width, one aspect for all */
+.tx-block.is-lead .tx-mosaic {
+  aspect-ratio: 2.15 / 1;
+}
+.tx-block.is-lead .tx-mosaic--1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.tx-block.is-lead .tx-mosaic--2 {
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-rows: 1fr;
+}
+.tx-block.is-lead .tx-mosaic--3 {
+  grid-template-columns: 1.75fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.tx-block.is-lead .tx-mosaic--3 .tx-cell:first-child {
+  grid-row: 1 / -1;
+}
+.tx-block.is-lead .tx-mosaic--4 {
+  grid-template-columns: 1.8fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+.tx-block.is-lead .tx-mosaic--4 .tx-cell:first-child {
+  grid-row: 1 / -1;
+}
+
+/* Pair — half width, same aspect so rows share equal height */
+.tx-block.is-pair .tx-mosaic {
+  aspect-ratio: 5 / 4;
+}
+.tx-block.is-pair .tx-mosaic--1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.tx-block.is-pair .tx-mosaic--2 {
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: 1fr;
+}
+.tx-block.is-pair .tx-mosaic--3 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.55fr 1fr;
+}
+.tx-block.is-pair .tx-mosaic--3 .tx-cell:first-child {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.tx-block.is-pair .tx-mosaic--3 .tx-cell:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+.tx-block.is-pair .tx-mosaic--3 .tx-cell:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+.tx-block.is-pair .tx-mosaic--4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.55fr 1fr;
+}
+.tx-block.is-pair .tx-mosaic--4 .tx-cell:first-child {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+/* vp2: pair may show up to 4 cells when that fills the frame better */
+
+/* Study — small unified specimens */
+.tx-block.is-study .tx-mosaic {
+  aspect-ratio: 4 / 3;
+}
+.tx-block.is-study .tx-mosaic--1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.tx-block.is-study .tx-plate { opacity: 0.92; }
+.tx-block.is-study .tx-block-name { font-weight: 400; }
+
+.tx-cell {
+  margin: 0;
+  background: var(--bg, #F2F1EE);
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.tx-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain; /* whole image; paper letterbox, no grey bars */
+  object-position: center;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: grayscale(1);
+  -webkit-filter: grayscale(1);
+  transition: filter 0.45s var(--ease), -webkit-filter 0.45s var(--ease);
+}
+
+.tx-plate:hover .tx-cell img,
+.tx-plate:focus-visible .tx-cell img,
+.tx-plate.is-hover .tx-cell img {
+  filter: grayscale(0);
+  -webkit-filter: grayscale(0);
+}
+
+.tx-empty, .tx-note {
+  margin: 36px 0 0;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; letter-spacing: 0.08em; color: var(--muted);
+}
+.tx-empty[hidden], .tx-note[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .tx-catalog { grid-template-columns: 1fr; }
+  .tx-block.is-lead,
+  .tx-block.is-pair,
+  .tx-block.is-study { grid-column: 1 / -1; }
+
+  /* Mobile: one column, unified frame aspect */
+  .tx-block.is-lead .tx-mosaic,
+  .tx-block.is-pair .tx-mosaic,
+  .tx-block.is-study .tx-mosaic {
+    aspect-ratio: 5 / 4;
+  }
+
+  .tx-block.is-lead .tx-mosaic--2,
+  .tx-block.is-lead .tx-mosaic--3,
+  .tx-block.is-lead .tx-mosaic--4,
+  .tx-block.is-pair .tx-mosaic--2,
+  .tx-block.is-pair .tx-mosaic--3,
+  .tx-block.is-pair .tx-mosaic--4 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.55fr 1fr;
+  }
+  .tx-block.is-lead .tx-mosaic--2 .tx-cell:first-child,
+  .tx-block.is-lead .tx-mosaic--3 .tx-cell:first-child,
+  .tx-block.is-lead .tx-mosaic--4 .tx-cell:first-child,
+  .tx-block.is-pair .tx-mosaic--2 .tx-cell:first-child,
+  .tx-block.is-pair .tx-mosaic--3 .tx-cell:first-child,
+  .tx-block.is-pair .tx-mosaic--4 .tx-cell:first-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .tx-block.is-lead .tx-mosaic--2 .tx-cell:nth-child(2),
+  .tx-block.is-pair .tx-mosaic--2 .tx-cell:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .tx-block.is-lead .tx-mosaic--3 .tx-cell:nth-child(2),
+  .tx-block.is-pair .tx-mosaic--3 .tx-cell:nth-child(2) {
+    grid-column: 1; grid-row: 2;
+  }
+  .tx-block.is-lead .tx-mosaic--3 .tx-cell:nth-child(3),
+  .tx-block.is-pair .tx-mosaic--3 .tx-cell:nth-child(3) {
+    grid-column: 2; grid-row: 2;
+  }
+
+  .tx-block-desc { min-height: 3.2em; }
+}
+
+@media (max-width: 760px) {
+  .tx-bar { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .tx-cats { width: 100%; }
+  .tx-cat { margin-right: 10px; }
+  .tx-cat-dot { display: none; }
+  .tx-block-head { padding: 12px 12px 10px; }
+  .tx-block-desc { padding: 0 12px 10px; }
+  .tx-catalog { row-gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-cell img { transition-duration: 0.01s !important; }
+}
+
+main:not(.tx-main) .tx-section {
+  padding: calc(var(--header-h) + 12px) var(--pad) clamp(72px, 12vh, 140px);
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+
+/* vp2 2026-12-17: justified collage inside the fixed frame; paper plate ground so
+   any spare strip stays #F2F1EE instead of showing the ink frame colour. */
+.tx-plate {
+  background: var(--bg, #F2F1EE);
+  padding: 0;
+  border: 1px solid #111111;
+  gap: 0;
+}
+.tx-block-head { border-bottom: 1px solid #111111; }
+.tx-block-desc { border-bottom: 1px solid #111111; }
+.tx-mosaic.tx-just {
+  display: block;
+  position: relative;
+  background: var(--bg, #F2F1EE);
+}
+.tx-mosaic.tx-just .tx-cell {
+  position: absolute;
+  background: var(--bg, #F2F1EE);
+  overflow: hidden;
+}
+.tx-mosaic.tx-just .tx-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.tx-block.is-study .tx-mosaic { aspect-ratio: 5 / 4; }
+
+/* vp2 fix: mosaic fills the stretched plate so no leftover strip at the bottom */
+.tx-plate > .tx-mosaic.tx-just {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.tx-block.is-lead .tx-plate > .tx-mosaic.tx-just { aspect-ratio: 2.15 / 1; }
+.tx-block.is-pair .tx-plate > .tx-mosaic.tx-just,
+.tx-block.is-study .tx-plate > .tx-mosaic.tx-just { aspect-ratio: 5 / 4; }
+
+/* vp4 2026-12-17: plate images are grayscale files (-gray.jpg) by default and
+   swap to the colour original on hover / focus (see mock-taxonomy.js).
+   No CSS filter is used on plate images, so nothing depends on filter
+   compositing (which intermittently left the TX Huaihai plate blank at 390px). */
+.tx-mosaic.tx-just .tx-cell,
+.tx-mosaic.tx-just .tx-cell img,
+.tx-plate:hover .tx-mosaic.tx-just .tx-cell,
+.tx-plate:hover .tx-mosaic.tx-just .tx-cell img,
+.tx-plate:focus-visible .tx-mosaic.tx-just .tx-cell,
+.tx-plate:focus-visible .tx-mosaic.tx-just .tx-cell img {
+  filter: none;
+  -webkit-filter: none;
+  opacity: 1;
+}
+
+/* copy-1217: on mobile the later lead rule (2.15:1) overrode the mobile 5:4 frame,
+   leaving lead plates as thin strips. Restore the unified 5:4 frame on mobile. */
+@media (max-width: 900px) {
+  .tx-block.is-lead .tx-plate > .tx-mosaic.tx-just { aspect-ratio: 5 / 4; }
+}
+
+/* lang-1217: one language per view. Plates show a single-language intro, clamped
+   to 4 lines; the desc block keeps a fixed 4-line height so paired plates and
+   their image tops stay aligned. */
+.tx-desc-zh,
+.tx-desc-en {
+  -webkit-line-clamp: 4;
+}
+.tx-block-desc {
+  min-height: calc(4 * 1.45em + 12px);
+}
+.tx-block.is-pair .tx-block-desc,
+.tx-block.is-study .tx-block-desc {
+  min-height: calc(4 * 1.45em + 11px);
+}
+html[data-lang="zh"] .tx-block-name {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 900px) {
+  .tx-block-desc { min-height: calc(4 * 1.45em + 10px); }
+}
+
+/* lang-1217: keep "SELECTED PROJECTS" on one line on narrow phones */
+@media (max-width: 480px) {
+  .tx-title { font-size: 34px; }
+}
+
+/* spacing-1218: the desc box no longer reserves a fixed 4-line height, so each
+   project's text sits close to its own images. Paired plates keep equal desc
+   heights via JS (equalizeDesc), so their image tops stay aligned.
+   Row gap between projects is widened so consecutive projects read as separate. */
+.tx-block-desc,
+.tx-block.is-pair .tx-block-desc,
+.tx-block.is-study .tx-block-desc {
+  min-height: 0;
+  align-content: start;
+}
+.tx-block-desc > p { align-self: start; }
+.tx-catalog { row-gap: clamp(96px, 10vh, 128px); }
+@media (max-width: 900px) {
+  .tx-block-desc { min-height: 0; }
+  .tx-catalog { row-gap: 72px; }
+}
+@media (max-width: 760px) {
+  .tx-catalog { row-gap: 64px; }
+}
+
+/* ech12 2026-12-18 (Fuzi feedback): project name + intro become one header block.
+   1) The divider between the title row and the intro row is removed; the line
+      under the intro (above the images) stays, so title + intro share one frame.
+   2) Title-to-intro gap tightened (head bottom padding 12px -> 6px).
+   3) Intro type bumped ~2px: zh 12px -> 14px, en 11px -> 13px, line-height 1.45 -> 1.5.
+   The top-right type/year meta is untouched (still in the title row). */
+.tx-block-head { border-bottom: 0; padding-bottom: 6px; }
+.tx-desc-zh { font-size: 14px; line-height: 1.5; }
+.tx-desc-en { font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .tx-block-head { padding-bottom: 5px; }
+}
+
+/* ech15 2026-12-18: project videos in plate mosaics. Grayscale by default,
+   colour on plate hover / keyboard focus, matching the plate images. */
+.tx-mosaic.tx-just .tx-cell video.tx-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: var(--bg, #F2F1EE);
+  pointer-events: none;
+  filter: grayscale(1);
+  -webkit-filter: grayscale(1);
+  transition: filter 0.45s var(--ease), -webkit-filter 0.45s var(--ease);
+}
+.tx-plate:hover .tx-mosaic.tx-just .tx-cell video.tx-video,
+.tx-plate:focus-visible .tx-mosaic.tx-just .tx-cell video.tx-video,
+.tx-plate.is-hover .tx-mosaic.tx-just .tx-cell video.tx-video {
+  filter: grayscale(0);
+  -webkit-filter: grayscale(0);
+}
+
+/* zh-type-1218 (Fuzi): Chinese project names and intros one step smaller. */
+html[data-lang="zh"] .tx-block-name { font-size: 14px; }
+html[data-lang="zh"] .tx-block.is-pair .tx-block-name,
+html[data-lang="zh"] .tx-block.is-study .tx-block-name { font-size: 13px; }
+html[data-lang="zh"] .tx-desc-zh { font-size: 13px; }
+
+/* intro-full-1218 (Fuzi): show every project introduction in full, no trailing ellipsis. */
+.tx-desc-zh,
+.tx-desc-en {
+  display: block;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: unset;
+  overflow: visible;
+}
+
+
+/* mobile-1218: phones have no hover, so project videos stay in colour. */
+@media (hover: none) {
+  .tx-mosaic.tx-just .tx-cell video.tx-video {
+    filter: none;
+    -webkit-filter: none;
+  }
+}
+
+
+/* mobile2-1218 (Echo): lighter phone type scale for the project plates. Desktop untouched. */
+@media (max-width: 640px) {
+  .tx-title { font-size: 27px; }
+  .tx-head { margin-bottom: 18px; }
+  .tx-block-name,
+  .tx-block.is-pair .tx-block-name,
+  .tx-block.is-study .tx-block-name,
+  html[data-lang="zh"] .tx-block-name,
+  html[data-lang="zh"] .tx-block.is-pair .tx-block-name,
+  html[data-lang="zh"] .tx-block.is-study .tx-block-name { font-size: 13px; }
+  .tx-block-meta { font-size: 10px; }
+  .tx-desc-zh,
+  html[data-lang="zh"] .tx-desc-zh { font-size: 12.5px; line-height: 1.6; }
+  .tx-desc-en { font-size: 12.5px; line-height: 1.55; }
+  .tx-block-head { padding: 11px 12px 4px; }
+  .tx-block-desc { padding: 0 12px 10px; }
+  .tx-catalog { row-gap: 52px; }
+}
+
+
+/* mobile3-1218 (Echo): phones show only name + type/year on project cards; the intro lives on the detail page.
+   Chinese card type 2-3 steps smaller. Desktop untouched. */
+@media (max-width: 640px) {
+  .tx-block-desc { display: none; }
+  .tx-block-head { border-bottom: 1px solid #111111; padding: 9px 12px 9px; }
+  .tx-catalog { row-gap: 36px; }
+  html[data-lang="zh"] .tx-title { font-size: 16px; }
+  html[data-lang="zh"] .tx-block-name,
+  html[data-lang="zh"] .tx-block.is-pair .tx-block-name,
+  html[data-lang="zh"] .tx-block.is-study .tx-block-name { font-size: 12px; }
+  html[data-lang="zh"] .tx-block-meta { font-size: 9.5px; }
+}

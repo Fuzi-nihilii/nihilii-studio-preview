@@ -1,0 +1,78 @@
+/* Study only: typographic accordion for official project categories. */
+.cat-acc-main {
+  padding: calc(var(--header-h) + 8px) var(--pad) 80px;
+}
+.cat-dir-label {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin: 8px 0 36px;
+  color: var(--ink);
+}
+.cat-block { margin: 0 0 56px; }
+.cat-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15em 0.8em;
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+.cat-name-en {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.cat-name-zh {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.acc-gallery {
+  display: flex;
+  height: min(52vh, 460px);
+  gap: 6px;
+  overflow: hidden;
+}
+.acc-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bone);
+  cursor: pointer;
+  transition: flex-grow 0.65s var(--ease);
+}
+.acc-panel.is-open {
+  flex-grow: 4.2;
+  cursor: default;
+}
+.acc-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  object-position: center center;
+  transform: translate3d(0, -4%, 0) scale(1.06);
+  transition: transform 0.65s var(--ease);
+  pointer-events: none;
+}
+.acc-panel.is-open img {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.acc-panel:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .acc-gallery {
+    flex-direction: column;
+    height: min(88vh, 720px);
+  }
+}

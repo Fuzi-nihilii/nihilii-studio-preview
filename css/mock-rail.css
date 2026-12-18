@@ -1,0 +1,141 @@
+/* Layout study only: left directory + awards table. Not the live prototype. */
+.has-rail {
+  --rail-w: 220px;
+  --header-h: 28px;
+}
+.has-rail .header {
+  inset: 0 auto 0 0;
+  width: var(--rail-w);
+  height: 100vh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 28px 28px 32px;
+  border-right: 1px solid var(--rule);
+  pointer-events: auto;
+}
+.has-rail .header-end {
+  align-items: flex-start;
+  margin-top: 36px;
+  gap: 28px;
+  width: 100%;
+}
+.has-rail .nav {
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+.has-rail .nav a.is-current {
+  color: var(--ink);
+}
+.has-rail .lang-switch {
+  margin-top: 0;
+}
+.has-rail main {
+  margin-left: var(--rail-w);
+}
+.has-rail .hero {
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+.has-rail .wordmark {
+  font-size: calc((100vw - var(--rail-w)) * 0.2);
+}
+.has-rail .recognition {
+  min-height: 100svh;
+  padding-top: 48px;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+.has-rail .recognition-title {
+  margin-bottom: 48px;
+}
+.recognition-group {
+  margin-top: 8px;
+}
+.recognition-group + .recognition-group {
+  margin-top: 48px;
+}
+.recognition-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+html[lang="zh-Hans"] .recognition-label,
+html[data-lang="zh"] .recognition-label {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  text-transform: none;
+}
+.has-rail .recognition-head,
+.has-rail .recognition-row {
+  grid-template-columns: 6.5em minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 20px 24px;
+  padding: 11px 0;
+}
+.has-rail .recognition-row {
+  color: var(--ink);
+  min-height: 0;
+}
+.has-rail .recognition-row .year {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.has-rail .recognition-note {
+  margin-top: 28px;
+}
+html[data-lang="zh"] .has-rail .nav,
+html[lang="zh-Hans"] .has-rail .nav,
+html[data-lang="zh"] .has-rail .recognition-row,
+html[lang="zh-Hans"] .has-rail .recognition-row,
+html[data-lang="zh"] .has-rail .recognition-head,
+html[lang="zh-Hans"] .has-rail .recognition-head {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.has-rail .nav a { color: var(--muted); }
+.has-rail .nav a.is-current { color: var(--ink); }
+.has-rail .recognition { scroll-margin-top: 0; }
+
+.has-rail .switch-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.has-rail .theme-switch {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.has-rail .theme-switch button {
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+  padding: 0;
+}
+.has-rail .theme-switch button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.has-rail .theme-switch button:hover,
+.has-rail .theme-switch button:focus-visible {
+  color: var(--accent);
+}
+.has-rail .theme-switch button:focus-visible { outline: none; }
+
+html[data-theme="dark"] {
+  --bg: #111111;
+  --ink: #f2f1ee;
+  --ink-deep: #f2f1ee;
+  --muted: #8c8a86;
+  --accent: #ff4a1c;
+  --bone: #1c1b19;
+  --rule: rgba(242, 241, 238, 0.16);
+}
+html[data-theme="dark"] .logo img {
+  filter: invert(1) sepia(0.12) hue-rotate(350deg) brightness(1.06);
+}
