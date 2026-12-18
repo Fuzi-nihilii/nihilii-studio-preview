@@ -1584,7 +1584,8 @@ html[data-lang="zh"] .recognition-row {
       calc((var(--m-vvh, 100svh) - var(--header-h) - var(--mnav-h) - 44px) / 2.30),
       calc((100vw - 40px) / 0.80)
     ) !important;
-    overflow: hidden;
+    /* v8 fix: clip only the start (left) side, where the grey strip appears; other sides stay open so the orange dots are not cut */
+    clip-path: inset(-0.5em -0.5em -0.5em 0em);
   }
   .hero .wordmark .letter:first-child {
     clip-path: inset(-0.5em -0.5em -0.5em 0.03em);
