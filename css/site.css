@@ -1546,3 +1546,14 @@ html[data-lang="zh"] .recognition-row {
   html[data-lang="zh"] .header .theme-switch { font-size: 8px; line-height: 1.3; }
   .header .header-toggles { gap: 1.3em; }
 }
+
+/* mobile7-1218 (Echo): per Fuzi's red line — Awards/Publications text and About Us paragraphs pull in from the right
+   to the natural right edge of "2022 ArchDaily 建日筑闻 — HARMAY西安小寨店 / NIHILII STUDIO" (x≈337.7 on 390px).
+   Divider lines keep running full width to the content edge (x=368). */
+@media (max-width: 640px) {
+  :root { --m-text-inset: 29.5px; }
+  .recognition-row > span:nth-child(2),
+  .recognition-row > span:last-child { padding-right: var(--m-text-inset); }
+  .studio-copy p,
+  .founder-bio { padding-right: var(--m-text-inset); }
+}
