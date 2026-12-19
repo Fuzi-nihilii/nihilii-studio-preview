@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /projects/introlemons-xtd-pocket.html
+Disallow: /projects/harmay-may-exhibition.html
+
+Sitemap: https://nihiliistudio.com/sitemap.xml
