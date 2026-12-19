@@ -1634,3 +1634,13 @@ html[data-lang="zh"] .recognition-row {
     box-sizing: border-box;
   }
 }
+
+/* desktop12-1218 (Echo): desktop hero orange i-dots enlarged from 0.145em to the i-stem thickness (0.1736em),
+   recentred on the stem (+0.015em for the -0.03em letter-spacing), same as the phone fix in v8. Phones untouched. */
+@media (min-width: 641px) {
+  .hero .idot-wrap {
+    width: 0.1736em;
+    height: 0.1736em;
+    margin-left: -0.0718em;
+  }
+}

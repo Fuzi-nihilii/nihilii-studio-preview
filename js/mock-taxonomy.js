@@ -418,11 +418,20 @@
     "ouno-01", "ouno-02",
   ];
   function keyOf(it) { return it.slug || it.cn || it.name; }
+  /* desktop12-1218 (Fuzi): desktop only, swap 39 : 3440 and introlemons Nanjing JLC. Phones keep DISPLAY_ORDER. */
+  var DESKTOP_ORDER = DISPLAY_ORDER.slice();
+  (function () {
+    var a = DESKTOP_ORDER.indexOf("introlemons-nanjing");
+    var b = DESKTOP_ORDER.indexOf("39 : 3440 unheimlicher Körper 异样的身体");
+    if (a >= 0 && b >= 0) { DESKTOP_ORDER[a] = DISPLAY_ORDER[b]; DESKTOP_ORDER[b] = DISPLAY_ORDER[a]; }
+  })();
+  var phoneMQ = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+  function currentOrder() { return phoneMQ && phoneMQ.matches ? DISPLAY_ORDER : DESKTOP_ORDER; }
   function pool() {
     var byKey = {};
     PROJECTS.forEach(function (it) { if (!it.hidden) byKey[keyOf(it)] = it; });
     var out = [];
-    DISPLAY_ORDER.forEach(function (k) { if (byKey[k]) { out.push(byKey[k]); delete byKey[k]; } });
+    currentOrder().forEach(function (k) { if (byKey[k]) { out.push(byKey[k]); delete byKey[k]; } });
     PROJECTS.forEach(function (it) { if (!it.hidden && byKey[keyOf(it)]) { out.push(it); delete byKey[keyOf(it)]; } });
     return out;
   }
@@ -889,6 +898,11 @@
 
   var mo = new MutationObserver(function () { render(); });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  if (phoneMQ) {
+    var onPhoneChange = function () { render(); };
+    if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", onPhoneChange);
+    else if (phoneMQ.addListener) phoneMQ.addListener(onPhoneChange);
+  }
 
   var restoredScroll = null;
   (function () {
