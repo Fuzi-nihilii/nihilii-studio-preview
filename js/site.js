@@ -485,3 +485,12 @@
   if (mq.addEventListener) mq.addEventListener('change', upd); else mq.addListener(upd);
   upd();
 })();
+
+/* mobile10-1218: mark the page as scrolled so the mobile top bar regains its translucent background below the hero. */
+(function () {
+  var root = document.documentElement;
+  function upd() { root.classList.toggle('m-scrolled', (window.scrollY || window.pageYOffset || 0) > 8); }
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('load', upd);
+  upd();
+})();

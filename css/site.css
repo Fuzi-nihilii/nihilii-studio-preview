@@ -1607,3 +1607,20 @@ html[data-lang="zh"] .recognition-row {
     top: calc(34px + 0.4932 * (var(--m-vvh, 100svh) - 100.5px));
   }
 }
+
+/* mobile10-1218 (Echo): v10 — Fuzi: "nihilii你上一版再增大7-10%". Mobile top bar background goes transparent while the
+   page is at the top (over the hero), so n can rise into the top-bar band without being tinted grey; the translucent
+   background returns once the page scrolls. Wordmark grows to span from ~6px below the top to ~6px above the bottom nav. */
+@media (max-width: 640px) {
+  html:not(.m-scrolled) .header,
+  html:not(.m-scrolled)[data-theme="dark"] .header { background: transparent; }
+  .hero .wordmark {
+    font-size: min(
+      calc((var(--m-vvh, 100svh) - 64.5px) / 2.235),
+      calc((100vw - 40px) / 0.80)
+    ) !important;
+  }
+  .hero-lockup {
+    top: calc(6px + 0.4932 * (var(--m-vvh, 100svh) - 64.5px));
+  }
+}
