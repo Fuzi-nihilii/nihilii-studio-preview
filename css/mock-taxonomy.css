@@ -610,3 +610,15 @@ html[data-lang="zh"] .tx-desc-zh { font-size: 13px; }
   html[data-lang="zh"] .tx-block.is-study .tx-block-name { font-size: 12px; }
   html[data-lang="zh"] .tx-block-meta { font-size: 9.5px; }
 }
+
+
+/* mobile11-1218 (Echo): phone card meta (type · year) never drops below the title; stays pinned right on the title row. Desktop untouched. */
+@media (max-width: 640px) {
+  .tx-block-head { flex-wrap: nowrap; align-items: flex-start; gap: 6px 12px; }
+  .tx-block-head .tx-block-name { min-width: 0; }
+  .tx-block-head .tx-block-meta { flex: 0 0 auto; white-space: nowrap; }
+  html:not([data-lang="zh"]) .tx-block-name,
+  html:not([data-lang="zh"]) .tx-block.is-pair .tx-block-name,
+  html:not([data-lang="zh"]) .tx-block.is-study .tx-block-name { font-size: 12px; }
+  html:not([data-lang="zh"]) .tx-block-meta { font-size: 9.5px; }
+}
