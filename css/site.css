@@ -1591,3 +1591,19 @@ html[data-lang="zh"] .recognition-row {
     clip-path: inset(-0.5em -0.5em -0.5em 0.03em);
   }
 }
+
+/* mobile9-1218 (Echo): v9 — Fuzi: "第一屏的nihilii还要再大". Rotated nihilii grows to fill the hero:
+   top of n ≈ 34px (just below the 31.4px translucent fixed header — higher and the header tints the top of n grey,
+   which is what caused the grey bar in Fuzi's iPhone screenshot), bottom ≈ 14px above the fixed bottom nav.
+   Sized from the visible viewport height (--m-vvh). Mobile only; desktop untouched. */
+@media (max-width: 640px) {
+  .hero .wordmark {
+    font-size: min(
+      calc((var(--m-vvh, 100svh) - 100.5px) / 2.235),
+      calc((100vw - 40px) / 0.80)
+    ) !important;
+  }
+  .hero-lockup {
+    top: calc(34px + 0.4932 * (var(--m-vvh, 100svh) - 100.5px));
+  }
+}
